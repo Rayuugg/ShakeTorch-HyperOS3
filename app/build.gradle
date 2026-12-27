@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.custom.shaketorch'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.custom.shaketorch"
+        minSdk 31
+        targetSdk 35
+        versionCode 10
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            // 使用默认调试签名，确保可直接安装无需手动重签
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 自定义输出 APK 文件名
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "ShakeTorch-HyperOS3-v${variant.versionName}.apk"
+        }
+    }
+}
+
+dependencies {
+    compileOnly 'de.robv.android.xposed:api:82'
+}
