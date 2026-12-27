@@ -34,4 +34,3 @@ jobs:
         with:
           name: ShakeTorch-HyperOS3
           path: app/build/outputs/apk/debug/*.apk
-
