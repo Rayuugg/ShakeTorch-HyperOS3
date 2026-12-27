@@ -8,10 +8,12 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://xposed.info' }
-    }
+    google()
+    mavenCentral()
+    maven { url 'https://xposed.info' }
+    maven { url 'https://aliyun.com' }
+}
+
 }
 rootProject.name = "ShakeTorch-HyperOS3"
 include ':app'
